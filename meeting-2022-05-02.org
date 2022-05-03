@@ -1,0 +1,26 @@
+#+TITLE: Meeting 2022 05 02
+
+* Summary
+
+Jan suggests to create a story for Any arguments (and possibly other related
+corner cases such as Varargs, unbounded existentials). Couple ideas below. After
+that we should wrap up with a text by the end of May, hopefully. Provided
+reasonably high rate of "certified stable" functions and a reasonable story for
+corener cases this should be good.
+
+* Idea for ~Any~ #1: stub existentials to get to concrete types anyway
+Is it possible to enumerate concrete subtypes of ~Any~ anyway? E.g. stabbing
+existentials with the ~Any~ argument still?
+
+- Pro (weak): getting to concrete types becomes possible.
+- Cons (strong): it's not complete unlike the rest of our analysis.
+- Cons (mediaum): instantiating variables with Any will probably make things
+  unstable quickly (on average), so we don't reclaim much of precision.
+
+The bottom like is that it's probably not worth trying.
+* Idea for ~Any~ #2: compare to dynamic analysis
+Maybe we don't reclaim precision that way but at least this could help us
+understand:
+- why people (package authors!) use ~Any~; this requires manual sampling;
+- do people mean to use it in a "stable" way (if dynamic analysis shows only
+  stabe instantiations); this requires retrieving results of dynamic analysis.
