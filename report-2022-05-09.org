@@ -4,13 +4,13 @@
 I was diverted a bit by a remaining failing case in processing and worked mostly
 on it. This is a curious one, at least, I didn't know before that Julia allows
 overloading the function call operator. In a nutshell, if you define a structure
-~S~, you then can define something like:
+~S~ with an integer field, you then can define something like:
 #+begin_src julia
 function (s::S)(x::Int)
-    print("Hi $x!")
+    print("Hi $x+$s.x!")
 end
 #+end_src
-which will make any object if type ~S~ callable (e.g. ~(S()(5)~ will print ~Hi
+which will make any object if type ~S~ callable (e.g. ~(S(2)(3)~ will print ~Hi
 5!~).
 
 I currently can't see how to feed this kind of thing to Julia's type
