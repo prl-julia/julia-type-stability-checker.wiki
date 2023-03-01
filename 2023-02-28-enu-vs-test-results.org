@@ -1,18 +1,18 @@
 #+title: Enumeration vs. Test by results
 
-* Note: we ultimately didn't go there
+** Note: we ultimately didn't go there
 
-* Research questions
-** RQ1: Is enumeration better or worse than testing at catching instabilities in practice?
+** Research questions
+*** RQ1: Is enumeration better or worse than testing at catching instabilities in practice?
 (I guess, this is the question I had in mind for some time.) See next section.
 
-**  RQ2: Can tests be used to improve enumeration procedure?
+***  RQ2: Can tests be used to improve enumeration procedure?
 This may be handled via some kind of sampling that we mentioned last time.
 Although we discussed sampling from a larger space of all types "in the program".
 
 It's a bit hard to imagine how to realize this.
 
-** RQ3: Can enumeration procedure be used to improve tests?
+*** RQ3: Can enumeration procedure be used to improve tests?
 At least, we can report that tests were good but we found some counterexamples
 or dark corners (existentials/Any), and be done with it: the user should decide
 if the tests should be extended.
@@ -21,7 +21,7 @@ Not exactly this, but close: enumeration can become a part of the test suite.
 I already developed several utilities to that end. The user will be able to
 assert stability of methods (with possible exceptions).
 
-* RQ1: enumeration vs tests
+** RQ1: enumeration vs tests
 We have two possibilities for tests-based analysis:
 - all runs are stable or
 - there was an unstable run.
@@ -30,11 +30,11 @@ And three possibilities for enumeration-based analysis:
 (the procedure would say "Partial", meaning partially covered search space: some
 generic types we couldn't process, in this case).
 
-** One disagreement is (ought to be) impossible:
+*** One disagreement is (ought to be) impossible:
 
  - "tst unstable && enu stable"
 
-** Both possible agreements are not particularly interesting:
+*** Both possible agreements are not particularly interesting:
 
  - "tst unstable && enu unstable"
 
@@ -45,7 +45,7 @@ generic types we couldn't process, in this case).
 
    No counterexample is possible, so tests didn't find any.
 
-** Here are the disagreements that may look interesting:
+*** Here are the disagreements that may look interesting:
 
  1. "tst unstable && enu partial"
 
