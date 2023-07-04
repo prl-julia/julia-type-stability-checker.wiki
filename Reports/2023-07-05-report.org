@@ -1,0 +1,27 @@
+#+title: Report 2023-07-05
+
+* Run RAI tests to build types DB specific to their project
+Their setup has many peculiarities that have to be accommodated on my
+end in order for everything to work. E.g. I didn't want to try to build
+a database out of the full test suite (which runs for about 8 hours on
+prl-julia), but it turns out that the way they suggest to run parts of
+the suite is not compatible with how my tool hooks into tests (via
+=Pkg.test=). After I figured how to run it partially and have my tool
+hooked up, it turned out the tool is not finding any method instances
+(it's good I didn't wait 8 hours to learn about that!). I'm still
+looking into this...
+
+* Finishing up first version of the tool supporting types DB
+This is mostly boring: I wrote some tests and docs so that I don't
+forget how to run it. By default, it doesn't use the enumeration because
+it requires some database. We have the bigger DB (10K types) hosted
+separately, and tests work against a tiny sample DB.
+
+*  Missing methods
+Forgot one more thing: we talked more with Nathan about methods we're missing.
+It looks like we may be missing important stuff. Take the standard function
+push! from the standard library. Many packages would overload it for their own
+container types. We'll miss all those overloadings because the function is first
+defined in a module that we didn't want to look at (the Base module from the
+standard library). Same applies to any overloading of a function that's first
+defined in a module we didn't list for processing...
